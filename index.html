@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift Hair Boutique — Mèches premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noir:#0b090a; --noir2:#151012; --noir3:#1e161b;
+    --or:#c9a24b; --or-clair:#ecd28f; --or-pale:#f4e7c3;
+    --rose:#f15592; --rose-fonce:#c2185b; --rose-pale:#f9d7e4;
+    --creme:#f8f2ea; --gris:#b3a6ab; --ligne:#2e242a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--noir);color:var(--creme);font-family:'Jost','Segoe UI',system-ui,sans-serif;
+    font-weight:300;line-height:1.6;overflow-x:hidden}
+  h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif}
+  a{color:var(--or-clair);text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  ::selection{background:var(--rose);color:#fff}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.visible{opacity:1;transform:none}
+  .promo{background:linear-gradient(90deg,#8e0e45,var(--rose-fonce),#8e0e45);color:#fff;text-align:center;
+    padding:10px 14px;font-size:.88rem;letter-spacing:.14em;text-transform:uppercase}
+  .promo b{background:#fff;color:var(--rose-fonce);padding:1px 10px;border-radius:20px;margin:0 5px;letter-spacing:.08em}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+  .logo{display:flex;align-items:center;gap:14px}
+  .monogramme{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;flex:none;
+    border:1px solid var(--or);border-radius:50%;color:var(--or-clair);
+    font-family:'Playfair Display',Georgia,serif;font-size:1.25rem;letter-spacing:.04em;
+    background:radial-gradient(circle at 35% 28%,#2c2129,var(--noir2));
+    box-shadow:0 0 0 5px rgba(201,162,75,.08),0 8px 24px rgba(0,0,0,.5)}
+  .logo .nom{font-family:'Playfair Display',Georgia,serif;font-size:1.45rem;letter-spacing:.05em;line-height:1.1}
+  .logo .nom span{color:var(--or-clair);font-style:italic}
+  .logo .sous{font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gris)}
+  .nav-liens{display:flex;gap:26px;font-size:.86rem;letter-spacing:.16em;text-transform:uppercase}
+  .nav-liens a{color:var(--creme);opacity:.85;transition:opacity .2s,color .2s}
+  .nav-liens a:hover{opacity:1;color:var(--or-clair)}
+  @media(max-width:680px){.nav-liens{display:none}}
+  .hero{text-align:center;padding:64px 0 30px;position:relative}
+  .hero::before{content:'';position:absolute;inset:-40px -20% auto;height:420px;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 0%,rgba(241,85,146,.20),transparent 65%)}
+  .sur-titre{letter-spacing:.42em;text-transform:uppercase;font-size:.74rem;color:var(--or-clair)}
+  .hero h1{font-size:clamp(2.5rem,6.5vw,4.3rem);font-weight:500;line-height:1.14;margin:20px auto 0;max-width:820px}
+  .hero h1 em{font-style:italic;background:linear-gradient(92deg,var(--rose),var(--or-clair));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--gris);max-width:580px;margin:22px auto 0;font-size:1.06rem}
+  .hero .cta{display:inline-block;margin-top:34px;background:linear-gradient(90deg,var(--rose),var(--rose-fonce));
+    color:#fff;padding:16px 42px;border-radius:40px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+    font-size:.86rem;box-shadow:0 14px 34px rgba(194,24,91,.35);transition:transform .2s,box-shadow .2s}
+  .hero .cta:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(194,24,91,.45)}
+  .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+  .badge{border:1px solid var(--ligne);border-radius:30px;padding:8px 18px;font-size:.86rem;color:var(--rose-pale);
+    background:rgba(255,255,255,.02)}
+  .badge b{color:var(--or-clair);font-weight:500}
+  .bande{margin:56px 0 0;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);
+    padding:14px 0;overflow:hidden;white-space:nowrap}
+  .bande .piste{display:inline-block;animation:defile 26s linear infinite;
+    font-family:'Playfair Display',Georgia,serif;font-size:1.05rem;letter-spacing:.3em;color:var(--gris)}
+  .bande .piste b{color:var(--or-clair);font-weight:500}
+  @keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  section{padding:70px 0 8px}
+  .titre-section{text-align:center;margin-bottom:40px}
+  .titre-section .sur-titre{font-size:.7rem}
+  .titre-section h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:500;margin-top:12px}
+  .titre-section h2 em{color:var(--or-clair);font-style:italic}
+  .titre-section p{color:var(--gris);margin-top:10px}
+  .filet{width:130px;height:1px;background:linear-gradient(90deg,transparent,var(--or),transparent);margin:22px auto 0}
+  .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+  .carte{background:linear-gradient(170deg,var(--noir3),var(--noir2));border:1px solid var(--ligne);
+    border-radius:22px;overflow:hidden;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+  .carte:hover{transform:translateY(-7px);border-color:rgba(201,162,75,.65);
+    box-shadow:0 26px 50px rgba(0,0,0,.55)}
+  .visuel{height:240px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .visuel::after{content:'';position:absolute;inset:0;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%);
+    transform:translateX(-120%);transition:transform .9s ease}
+  .carte:hover .visuel::after{transform:translateX(120%)}
+  .visuel .initiale{font-family:'Playfair Display',Georgia,serif;font-size:5.4rem;font-style:italic;
+    color:rgba(255,255,255,.94);text-shadow:0 6px 34px rgba(0,0,0,.5)}
+  .visuel .etiquette{position:absolute;top:16px;left:16px;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);
+    color:var(--or-pale);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;
+    padding:6px 13px;border-radius:20px;border:1px solid rgba(201,162,75,.4)}
+  .visuel .gh{position:absolute;bottom:14px;right:18px;font-family:'Playfair Display',Georgia,serif;
+    font-style:italic;color:rgba(255,255,255,.75);font-size:.95rem;letter-spacing:.08em}
+  .v-rose{background:radial-gradient(circle at 30% 20%,#ff7dab,#c2185b 72%)}
+  .v-noir{background:radial-gradient(circle at 30% 20%,#4a3742,#120d10 75%)}
+  .v-or{background:radial-gradient(circle at 30% 20%,#e6c87a,#7d5f22 75%)}
+  .v-caramel{background:radial-gradient(circle at 30% 20%,#cf8a4d,#5f3517 75%)}
+  .v-prune{background:radial-gradient(circle at 30% 20%,#8a3a63,#2c1220 75%)}
+  .v-chocolat{background:radial-gradient(circle at 30% 20%,#7a5040,#241511 75%)}
+  .corps{padding:24px 24px 26px}
+  .corps h3{font-size:1.42rem;font-weight:600}
+  .corps .desc{color:var(--gris);font-size:.95rem;margin:8px 0 18px;min-height:48px}
+  .ligne-prix{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .prix{font-family:'Playfair Display',Georgia,serif;font-size:1.7rem;color:var(--or-clair);font-weight:600}
+  .prix small{font-family:'Jost',sans-serif;font-size:.8rem;color:var(--gris);font-weight:300}
+  .btn{background:linear-gradient(90deg,var(--rose),var(--rose-fonce));color:#fff;border:none;cursor:pointer;
+    padding:13px 28px;border-radius:30px;font-family:'Jost',sans-serif;font-size:.92rem;font-weight:500;
+    letter-spacing:.1em;text-transform:uppercase;transition:transform .15s,box-shadow .2s,opacity .2s;
+    box-shadow:0 10px 24px rgba(194,24,91,.3)}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(194,24,91,.42)}
+  .btn:active{transform:scale(.97)}
+  .btn-or{background:linear-gradient(90deg,var(--or-clair),var(--or));color:#1c1405;
+    box-shadow:0 10px 24px rgba(201,162,75,.28)}
+  .etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .etape{border:1px solid var(--ligne);border-radius:18px;padding:30px 24px;text-align:center;
+    background:linear-gradient(170deg,var(--noir2),transparent)}
+  .etape .num{display:inline-flex;width:50px;height:50px;border-radius:50%;border:1px solid var(--or);
+    color:var(--or-clair);align-items:center;justify-content:center;
+    font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;margin-bottom:16px;
+    background:radial-gradient(circle at 35% 28%,#2c2129,var(--noir2))}
+  .etape h3{font-size:1.18rem;margin-bottom:8px;font-weight:600}
+  .etape p{color:var(--gris);font-size:.94rem}
+  .avis{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .avis-carte{border:1px solid var(--ligne);border-radius:18px;padding:28px;background:var(--noir2)}
+  .avis-carte p{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1.08rem;
+    line-height:1.55;margin:14px 0}
+  .avis-carte .qui{color:var(--gris);font-size:.86rem;letter-spacing:.14em;text-transform:uppercase}
+  .panier{background:linear-gradient(170deg,#20161c,#100c0e);border:1px solid rgba(201,162,75,.55);
+    border-radius:24px;padding:34px;margin:70px 0 8px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .panier h2{font-size:1.9rem;font-weight:500}
+  .panier .sous{color:var(--gris);margin:6px 0 20px}
+  .panier .vide{color:var(--gris);border:1px dashed var(--ligne);border-radius:14px;padding:26px;text-align:center}
+  .article{display:flex;justify-content:space-between;align-items:center;gap:14px;
+    padding:14px 0;border-bottom:1px solid var(--ligne)}
+  .article .nom{font-weight:500}
+  .article .nom span{color:var(--gris);font-weight:300}
+  .qte{display:inline-flex;align-items:center;gap:14px}
+  .qte button{width:32px;height:32px;border-radius:50%;border:1px solid var(--or);background:transparent;
+    color:var(--or-clair);font-size:1.1rem;cursor:pointer;transition:background .2s}
+  .qte button:hover{background:rgba(201,162,75,.15)}
+  .totaux{margin-top:20px}
+  .totaux .ligne{display:flex;justify-content:space-between;padding:5px 0;color:var(--gris)}
+  .totaux .total{color:var(--creme);font-family:'Playfair Display',Georgia,serif;font-size:1.55rem;
+    border-top:1px solid var(--ligne);padding-top:16px;margin-top:10px}
+  .totaux .total span:last-child{color:var(--or-clair)}
+  .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+  .actions .btn{flex:1;min-width:230px;padding:17px;font-size:.95rem}
+  .note{color:var(--gris);font-size:.88rem;margin-top:16px;text-align:center}
+  .conseils{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .conseil{padding:26px;border-left:2px solid var(--rose);background:var(--noir2);border-radius:0 16px 16px 0}
+  .conseil h3{font-size:1.12rem;color:var(--rose-pale);margin-bottom:8px;font-weight:600}
+  .conseil p{color:var(--gris);font-size:.94rem}
+  .faq{max-width:760px;margin:0 auto}
+  details{border-bottom:1px solid var(--ligne);padding:20px 4px}
+  summary{cursor:pointer;font-family:'Playfair Display',Georgia,serif;font-size:1.14rem;list-style:none;
+    display:flex;justify-content:space-between;align-items:center}
+  summary::after{content:'+';color:var(--or-clair);font-size:1.4rem}
+  details[open] summary::after{content:'−'}
+  details p{color:var(--gris);margin-top:12px;font-size:.96rem}
+  footer{text-align:center;padding:70px 20px 110px;color:var(--gris)}
+  footer .marque{font-family:'Playfair Display',Georgia,serif;font-size:2rem;color:var(--creme)}
+  footer .marque span{color:var(--or-clair);font-style:italic}
+  .filet2{width:130px;height:1px;background:linear-gradient(90deg,transparent,var(--or),transparent);margin:0 auto 30px}
+  .barre-panier{position:fixed;left:14px;right:14px;bottom:14px;z-index:40;display:none;
+    background:linear-gradient(90deg,#241920,#171114);border:1px solid rgba(201,162,75,.6);
+    border-radius:40px;padding:12px 12px 12px 24px;align-items:center;justify-content:space-between;
+    box-shadow:0 18px 44px rgba(0,0,0,.65)}
+  .barre-panier.visible{display:flex}
+  .barre-panier .info{font-size:.92rem;color:var(--gris)}
+  .barre-panier .info b{color:var(--or-clair);font-family:'Playfair Display',Georgia,serif;font-size:1.25rem}
+  .barre-panier .btn{padding:13px 24px}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(90px);
+    background:linear-gradient(90deg,var(--or-clair),var(--or));color:#1c1405;font-weight:600;
+    padding:14px 30px;border-radius:30px;transition:transform .4s ease;z-index:60;
+    box-shadow:0 14px 36px rgba(0,0,0,.55);white-space:nowrap}
+  .toast.visible{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="promo">Offre de lancement · <b>-10&nbsp;%</b> avec le code <b>GIFT10</b> dès 60&nbsp;$</div>
+
+<div class="wrap">
+  <nav>
+    <div class="logo">
+      <div class="monogramme">GH</div>
+      <div>
+        <div class="nom">Gift <span>Hair</span></div>
+        <div class="sous">Boutique · Canada</div>
+      </div>
+    </div>
+    <div class="nav-liens">
+      <a href="#packs">Nos packs</a>
+      <a href="#commander">Commander</a>
+      <a href="#avis">Pourquoi Gift Hair</a>
+      <a href="#faq">Questions</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="sur-titre">Collection signature</div>
+    <h1>Des mèches qui font tourner les têtes, <em>sans vider ton portefeuille.</em></h1>
+    <p>Des bundles en fibres premium, douces et légères, au rendu naturel. Un look impeccable, facile à entretenir, sans le prix des cheveux humains. Choisis ton style, prépare ta commande ici, et envoie-la nous en DM TikTok.</p>
+    <a class="cta" href="#packs">Découvrir les packs</a>
+    <div class="badges">
+      <span class="badge"><b>Fibres</b> premium</span>
+      <span class="badge"><b>Packaging</b> cadeau</span>
+      <span class="badge"><b>Ramassage</b> à Trois-Rivières</span>
+      <span class="badge"><b>Paiement</b> Interac</span>
+      <span class="badge"><b>Service</b> en français</span>
+    </div>
+  </div>
+</div>
+
+<div class="bande"><div class="piste" id="piste"></div></div>
+
+<div class="wrap">
+  <section id="packs">
+    <div class="titre-section reveal">
+      <div class="sur-titre">La collection</div>
+      <h2>Nos <em>packs</em></h2>
+      <p>12 styles. Le contenu exact de chaque pack est indiqué sur sa fiche, seul le Pack Caramel inclut une closure.</p>
+      <div class="filet"></div>
+    </div>
+    <div class="grille" id="grille"></div>
+  </section>
+
+  <section id="commander">
+    <div class="titre-section reveal">
+      <div class="sur-titre">Simple et rapide</div>
+      <h2>Comment <em>commander</em></h2>
+      <div class="filet"></div>
+    </div>
+    <div class="etapes">
+      <div class="etape reveal"><div class="num">1</div><h3>Choisis ton pack</h3>
+        <p>Ajoute tes styles préférés à ta commande ci-dessous.</p></div>
+      <div class="etape reveal"><div class="num">2</div><h3>Copie ta commande</h3>
+        <p>Un clic et ton résumé de commande est prêt à envoyer.</p></div>
+      <div class="etape reveal"><div class="num">3</div><h3>Envoie-la en DM TikTok</h3>
+        <p>Colle-la dans un message à <a href="https://www.tiktok.com/@gift.ca5" target="_blank">@gift.ca5</a>, on te répond vite.</p></div>
+      <div class="etape reveal"><div class="num">4</div><h3>Paie par Interac</h3>
+        <p>On te confirme le total et les détails de ramassage ou de livraison.</p></div>
+    </div>
+  </section>
+
+  <div class="panier reveal" id="panier">
+    <h2>Ta commande</h2>
+    <p class="sous">Vérifie tes articles, puis copie ta commande pour l'envoyer en DM.</p>
+    <div id="articles"><p class="vide">Ta commande est vide pour l'instant — choisis un pack ci-dessus pour commencer.</p></div>
+    <div class="totaux" id="totaux" style="display:none">
+      <div class="ligne"><span>Sous-total</span><span id="sous-total">0 $</span></div>
+      <div class="ligne" id="ligne-promo" style="display:none"><span>Rabais GIFT10 (-10 %)</span><span id="rabais">0 $</span></div>
+      <div class="ligne total"><span>Total</span><span id="total">0 $</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="copierCommande()">Copier ma commande</button>
+      <a class="btn btn-or" href="https://www.tiktok.com/@gift.ca5" target="_blank" style="text-align:center">Envoyer en DM TikTok</a>
+    </div>
+    <p class="note">Paiement par virement Interac après confirmation en DM · Prix en dollars canadiens</p>
+  </div>
+
+  <section id="avis">
+    <div class="titre-section reveal">
+      <div class="sur-titre">La différence Gift Hair</div>
+      <h2>Pourquoi choisir <em>Gift Hair</em></h2>
+      <div class="filet"></div>
+    </div>
+    <div class="avis">
+      <div class="avis-carte reveal">
+        <p>Une vraie marque, pas un sachet de fournisseur : pochette Gift Hair, carte de remerciement et conseils d'entretien dans chaque commande.</p>
+        <div class="qui">Packaging soigné</div></div>
+      <div class="avis-carte reveal">
+        <p>Volume, brillance et tenue : des fibres premium choisies pour leur rendu naturel, avec les conseils pour les garder belles longtemps.</p>
+        <div class="qui">Rendu naturel</div></div>
+      <div class="avis-carte reveal">
+        <p>Service en français, près de chez toi : aide pour choisir ta texture en DM TikTok et ramassage possible à Trois-Rivières.</p>
+        <div class="qui">Service local</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="titre-section reveal">
+      <div class="sur-titre">Rituel beauté</div>
+      <h2>Prends soin de <em>tes bundles</em></h2>
+      <div class="filet"></div>
+    </div>
+    <div class="conseils">
+      <div class="conseil reveal"><h3>Démêle en douceur</h3><p>Commence par les pointes avec les doigts ou une brosse douce, sans tirer.</p></div>
+      <div class="conseil reveal"><h3>Lave à l'eau tiède</h3><p>Un shampoing doux, sans frotter, puis laisse sécher à l'air libre.</p></div>
+      <div class="conseil reveal"><h3>Limite la chaleur</h3><p>Utilise toujours un protecteur thermique et la température la plus basse.</p></div>
+      <div class="conseil reveal"><h3>Range-les à plat</h3><p>Remets-les dans leur pochette Gift Hair entre chaque utilisation.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="titre-section reveal">
+      <div class="sur-titre">On te dit tout</div>
+      <h2>Questions <em>fréquentes</em></h2>
+      <div class="filet"></div>
+    </div>
+    <div class="faq">
+      <details><summary>C'est quoi exactement dans un pack ?</summary>
+        <p>Le contenu de chaque pack est indiqué sur sa fiche : seul le Pack Caramel inclut une closure. Tout est confirmé avec toi en DM avant le paiement. Ta commande est présentée dans notre pochette Gift Hair avec une carte de conseils d'entretien.</p></details>
+      <details><summary>Ce sont des cheveux humains ?</summary>
+        <p>Non : nos bundles sont en fibres premium, douces et légères, choisies pour leur rendu naturel. Tu as un look impeccable et facile à entretenir, sans le prix des cheveux humains.</p></details>
+      <details><summary>Comment je paie ?</summary>
+        <p>Par virement Interac, après confirmation de ta commande en DM TikTok. On ne te demande jamais de payer avant d'avoir confirmé la disponibilité.</p></details>
+      <details><summary>Je peux ramasser ma commande ?</summary>
+        <p>Oui, le ramassage est possible à Trois-Rivières. Écris-nous en DM pour convenir du moment. La livraison postale est aussi possible au Canada.</p></details>
+      <details><summary>Comment choisir ma texture ?</summary>
+        <p>Bouclé pour du volume naturel, Wavy pour un look souple, Body Wave pour un glamour passe-partout, Bounce pour des boucles rebondies. Pas sûre ? Écris-nous en DM avec le style que tu veux, on te conseille.</p></details>
+      <details><summary>Combien de temps durent les mèches ?</summary>
+        <p>Avec un bon entretien (démêlage doux, lavage à l'eau tiède, chaleur limitée), tes bundles garderont leur beau rendu longtemps.</p></details>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="filet2"></div>
+  <div class="marque">Gift <span>Hair</span></div>
+  <p style="margin-top:12px;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem">Bouclé · Wavy · Body Wave · Bounce</p>
+  <p style="margin-top:14px">TikTok <a href="https://www.tiktok.com/@gift.ca5" target="_blank">@gift.ca5</a> · Canada</p>
+  <p style="margin-top:8px;font-family:'Playfair Display',Georgia,serif;font-style:italic">Merci pour ta commande !</p>
+</footer>
+
+<div class="barre-panier" id="barre-panier">
+  <span class="info"><span id="barre-articles">0 article</span> · <b id="barre-total">0 $</b></span>
+  <button class="btn" onclick="copierCommande()">Copier ma commande</button>
+</div>
+
+<div class="toast" id="toast">Commande copiée ! Colle-la en DM TikTok</div>
+
+<script>
+const PRODUITS = [
+  {id:'caramel',  nom:'Pack Caramel',      desc:'Wavy méché caramel : 3 mèches 16" + closure. Le seul pack complet avec closure.', prix:80, classe:'v-caramel',  initiale:'C', etiquette:'Avec closure'},
+  {id:'ebene',    nom:'Boucles Ébène',     desc:'Jerry curl long, boucles serrées noires, en 26" à 30".',                     prix:60, classe:'v-noir',     initiale:'É', etiquette:'Bouclé'},
+  {id:'serrees',  nom:'Boucles Serrées',   desc:'Jerry curl, petites boucles définies et pleines de volume.',                 prix:60, classe:'v-prune',    initiale:'B', etiquette:'Bouclé'},
+  {id:'satin',    nom:'Wavy Satin',        desc:'Vague souple et brillante, facile à coiffer.',                               prix:60, classe:'v-rose',     initiale:'S', etiquette:'Wavy'},
+  {id:'romance',  nom:'Wavy Romance',      desc:'Vagues romantiques et légères pour un look doux.',                           prix:60, classe:'v-prune',    initiale:'R', etiquette:'Wavy'},
+  {id:'nuit',     nom:'Wavy Nuit',         desc:'Vague naturelle, noir profond.',                                             prix:60, classe:'v-noir',     initiale:'N', etiquette:'Wavy'},
+  {id:'douce',    nom:'Body Wave Douce',   desc:'Ondulations amples et glamour, le style passe-partout.',                     prix:60, classe:'v-chocolat', initiale:'D', etiquette:'Body Wave'},
+  {id:'legere',   nom:'Body Wave Légère',  desc:'Ondulations fines et naturelles.',                                           prix:60, classe:'v-or',       initiale:'L', etiquette:'Body Wave'},
+  {id:'fumi',     nom:'Bounce Fumi',       desc:'Boucles rebondies en 16", un classique.',                                    prix:60, classe:'v-rose',     initiale:'F', etiquette:'Bounce'},
+  {id:'naturel',  nom:'Bounce Naturel',    desc:'Boucles légères au rendu naturel.',                                          prix:60, classe:'v-chocolat', initiale:'N', etiquette:'Bounce'},
+  {id:'volume',   nom:'Bounce Volume',     desc:'Boucles généreuses pour un maximum de volume.',                              prix:60, classe:'v-or',       initiale:'V', etiquette:'Bounce'},
+  {id:'essentiel',nom:'Bounce Essentiel',  desc:'Boucles classiques, simples et efficaces.',                                   prix:60, classe:'v-caramel',  initiale:'E', etiquette:'Bounce'},
+];
+const panier = {};
+
+document.getElementById('piste').innerHTML =
+  ('<b>Gift Hair</b> &nbsp;✦&nbsp; Fibres premium &nbsp;✦&nbsp; Bouclé &nbsp;✦&nbsp; Wavy &nbsp;✦&nbsp; Body Wave &nbsp;✦&nbsp; Bounce &nbsp;✦&nbsp; Qualité premium &nbsp;✦&nbsp; ').repeat(4);
+
+function fmt(n){ return n.toFixed(2).replace('.',',').replace(/,00$/,'') + ' $'; }
+
+function afficherProduits(){
+  document.getElementById('grille').innerHTML = PRODUITS.map(p => `
+    <div class="carte reveal">
+      <div class="visuel ${p.classe}">
+        <span class="etiquette">${p.etiquette}</span>
+        <span class="initiale">${p.initiale}</span>
+        <span class="gh">Gift Hair</span>
+      </div>
+      <div class="corps">
+        <h3>${p.nom}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="ligne-prix">
+          <span class="prix">${p.prix} $ <small>/ pack</small></span>
+          <button class="btn" onclick="ajouter('${p.id}')">Ajouter</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function ajouter(id){ panier[id] = (panier[id]||0) + 1; afficherPanier(); }
+function changer(id, delta){ panier[id] = (panier[id]||0) + delta;
+  if(panier[id] <= 0) delete panier[id]; afficherPanier(); }
+
+function totaux(){
+  let sous = 0, nb = 0;
+  for(const id in panier){ sous += PRODUITS.find(p=>p.id===id).prix * panier[id]; nb += panier[id]; }
+  const rabais = sous >= 60 ? sous * 0.10 : 0;
+  return {sous, rabais, total: sous - rabais, nb};
+}
+
+function afficherPanier(){
+  const zone = document.getElementById('articles');
+  const ids = Object.keys(panier);
+  const t = totaux();
+  const barre = document.getElementById('barre-panier');
+  if(!ids.length){
+    zone.innerHTML = '<p class="vide">Ta commande est vide pour l\'instant — choisis un pack ci-dessus pour commencer.</p>';
+    document.getElementById('totaux').style.display = 'none';
+    barre.classList.remove('visible');
+    return;
+  }
+  zone.innerHTML = ids.map(id => {
+    const p = PRODUITS.find(x=>x.id===id);
+    return `<div class="article">
+      <span class="nom">${p.nom} <span>· ${p.prix} $</span></span>
+      <span class="qte">
+        <button onclick="changer('${id}',-1)">−</button><span>${panier[id]}</span>
+        <button onclick="changer('${id}',1)">+</button>
+      </span>
+      <span>${fmt(p.prix*panier[id])}</span>
+    </div>`;
+  }).join('');
+  document.getElementById('totaux').style.display = 'block';
+  document.getElementById('sous-total').textContent = fmt(t.sous);
+  document.getElementById('ligne-promo').style.display = t.rabais ? 'flex' : 'none';
+  document.getElementById('rabais').textContent = '− ' + fmt(t.rabais);
+  document.getElementById('total').textContent = fmt(t.total);
+  document.getElementById('barre-articles').textContent = t.nb + (t.nb > 1 ? ' articles' : ' article');
+  document.getElementById('barre-total').textContent = fmt(t.total);
+  barre.classList.add('visible');
+}
+
+function copierCommande(){
+  const ids = Object.keys(panier);
+  if(!ids.length){ montrerToast('Ajoute un pack d\'abord'); return; }
+  const t = totaux();
+  let texte = 'Bonjour Gift Hair ! Je veux commander :\n';
+  ids.forEach(id => { const p = PRODUITS.find(x=>x.id===id);
+    texte += `• ${p.nom} x${panier[id]} — ${fmt(p.prix*panier[id])}\n`; });
+  if(t.rabais) texte += `Rabais GIFT10 (-10 %) : − ${fmt(t.rabais)}\n`;
+  texte += `Total : ${fmt(t.total)}\nMerci !`;
+  navigator.clipboard.writeText(texte)
+    .then(() => montrerToast('Commande copiée ! Colle-la en DM TikTok'))
+    .catch(() => montrerToast('Écris ta commande en DM TikTok'));
+}
+function montrerToast(msg){
+  const toast = document.getElementById('toast');
+  toast.textContent = msg; toast.classList.add('visible');
+  setTimeout(() => toast.classList.remove('visible'), 3200);
+}
+
+afficherProduits();
+afficherPanier();
+
+const observateur = new IntersectionObserver(entrees => {
+  entrees.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal').forEach(el => observateur.observe(el));
+</script>
+</body>
+</html>
